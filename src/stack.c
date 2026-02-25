@@ -17,7 +17,7 @@ bool isEmpty(Stack *stack) {
 }
 
 bool isFull(Stack *stack) {
-  return stack->top >= STACKSIZE;
+  return stack->top >= STACKSIZE - 1;
 }
 
 void push(Stack *stack, int value) {
@@ -32,7 +32,7 @@ void push(Stack *stack, int value) {
 int pop(Stack *stack) {
   if (isEmpty(stack)) {
     printf("Nothing to pop, stack empty.\n");
-    return;
+    return -1;
   }
   int popped = stack->arr[stack->top];
   stack->top--;
@@ -43,7 +43,7 @@ int pop(Stack *stack) {
 int peek(Stack *stack){
   if (isEmpty(stack)) {
     printf("Nothing to see here big man, shit's empty.\n");
-    return;
+    return -1;
   }
   return stack->arr[stack->top];
 }
